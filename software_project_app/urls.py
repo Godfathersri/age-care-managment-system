@@ -1,0 +1,67 @@
+from django.contrib import admin
+from django.urls import path,include
+from software_project_app import views
+
+urlpatterns = [
+    path('', views.index, name='index'),
+    path('index', views.index, name='index'),
+    path('login/', views.login, name= 'login'),
+    path('signup/', views.signup , name= 'signup'),
+    path('admin_dashboard/', views.admin_dashboard , name= 'admin_dashboard'),
+    path('resident/', views.resident_management, name='resident_management'),
+    path('client/', views.client , name= 'client'),
+    path('staff/', views.staff , name= 'staff'),
+    path('logout/', views.logout_view, name='logout'),
+    path('prescription/', views.prescription, name='prescription'),
+    path('reports/', views.reports, name='reports'),
+    path('careprovider/', views.careprovider, name='careprovider'),
+    path('updatedetails/', views.updatedetails, name='updatedetails'),
+    path('upc_appointment/', views.upc_appointment, name='upc_appointment'),
+    path('req_appointment/', views.req_appointment, name='req_appointment'),
+    path('billing/', views.billing_invoice, name='billing_invoice'),
+
+    path('emergency_contacts/', views.emergency_contacts, name='emergency_contacts'),
+      # New URLs for resident CRUD
+    path('resident/add/', views.add_client, name='add_client'),
+    path('resident/edit/<int:client_id>/', views.edit_client, name='edit_client'),
+    path('resident/delete/<int:client_id>/', views.delete_client, name='delete_client'),
+    path('resident/view/<int:client_id>/', views.view_client, name='view_client'),   
+    path('api/client/prescriptions/', views.get_prescriptions, name='get_prescriptions'),
+    path('staff/add_prescription/', views.add_prescription, name='add_prescription'),
+    path('rooms/', views.room_allocation, name='room_allocation'),
+    path('rooms/add/', views.add_room, name='add_room'),
+    path('rooms/edit/<int:pk>/', views.edit_room, name='edit_room'),
+    path('rooms/delete/<int:pk>/', views.delete_room, name='delete_room'),
+    path('emergency_contacts/delete/<int:contact_id>/', views.delete_contact, name='delete_contact'),
+    path('scheduling/', views.staff_scheduling, name='staff_scheduling'),
+    path('scheduling/add/', views.add_shift, name='add_shift'),
+    path('scheduling/edit/<int:pk>/', views.edit_shift, name='edit_shift'),
+    path('scheduling/delete/<int:pk>/', views.delete_shift, name='delete_shift'),
+    path('tracking/', views.service_tracking, name='service_tracking'),
+    path('tracking/add/', views.add_service, name='add_service'),
+    path('tracking/edit/<int:pk>/', views.edit_service, name='edit_service'),
+    path('tracking/delete/<int:pk>/', views.delete_service, name='delete_service'),
+    path('invoice/delete/<int:billing_id>/', views.delete_billing, name='delete_billing'),
+    path('invoice/edit/<int:billing_id>/', views.edit_billing, name='edit_billing'),
+    path('prescription/<int:id>/', views.view_prescription, name='view_prescription'),
+    path('invoice/view/<int:billing_id>/', views.view_billing, name='view_billing'),
+
+
+    path('management/', views.staff_management, name='staff_management'),
+    path('management/edit/<int:staff_id>/', views.edit_staff, name='edit_staff'),
+    path('management/delete/<int:staff_id>/', views.delete_staff, name='delete_staff'),
+    path('inventory/', views.inventory_supplies, name='inventory_supplies'),
+    path('inventory/add/', views.add_inventory_item, name='add_inventory_item'),
+    path('inventory/edit/<int:pk>/', views.edit_inventory_item, name='edit_inventory_item'),
+    path('inventory/delete/<int:pk>/', views.delete_inventory_item, name='delete_inventory_item'),
+    path('invoice/', views.billing_invoice1, name='billing_invoice1'),
+    path('carelog/', views.carelog_view, name='carelog'),
+    path('staff/', views.staff_dashboard, name='staff_dashboard'),
+    path('staff_inventory/', views.inventory, name='staff_inventory'),
+    path('staff-appointment/', views.appointment, name='staff_appointment'),
+    path('staff/residentmanagement/', views.residentmanagement, name='staff_resident_management'),
+    path('staff/service_tracking/', views.staff_service_tracking, name='staff_service_tracking'),
+    path('staff/billing/', views.staff_billing, name='staff_billing'),
+  
+
+]
