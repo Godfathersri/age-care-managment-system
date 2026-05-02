@@ -23,7 +23,7 @@ This project was developed as a team-based system to streamline administrative p
 
 ## Video
 
-[Video demonstration](Video/Screen%20Recording%202025-07-21%20135750.mp4)
+[Video demonstration](https://youtu.be/QNnu2HUngIE)
 
 
 ## How to Run
