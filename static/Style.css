@@ -1,0 +1,1896 @@
+/* Define the color theme */
+:root {
+  --color1: #e0e4d7;
+  --color2: #c4d6c1;
+  --color3: #b2c8b4;
+  --color4: #a1b2a8;
+  --color5: #f0f4e1;
+  --text-color: white;
+}
+
+/* Header */
+header {
+  background-color: var(--color4);
+  padding: 20px;
+  text-align: center;
+  color: var(--text-color);
+}
+
+/* Navigation */
+nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+nav li {
+  display: inline;
+  margin: 0 15px;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--text-color);
+  font-size: 18px;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+/* Logo */
+#logo {
+  height: 80px;
+  width: 150px;
+  margin-right: auto;
+}
+
+/* Main Content */
+.index-main {
+  padding: 40px;
+  background-color: var(--color5);
+  color: var(--color4);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* Additional Styles */
+.index-body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: var(--color1);
+  color: var(--color4);
+}
+
+/* h1 */
+h1 {
+  text-align: center;
+  margin-right: auto;
+}
+
+p {
+  margin-bottom: 20px;
+}
+
+/* Center the login form container
+.login-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 90vh;
+  padding: 20px;
+} */
+
+/* Login box styling
+.login-box {
+  width: 100%;
+  max-width: 420px;
+  background-color: var(--color5);
+  padding: 30px 25px;
+  border: 1px solid var(--color3);
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Headline */
+/* .login-box h2 {
+  font-size: 20px;
+  margin-bottom: 20px;
+  color: var(--color4);
+} */
+
+/* Labels */
+/* .login-box label {
+  display: block;
+  margin-top: 15px;
+  margin-bottom: 5px;
+  font-weight: bold;
+  color: var(--color4);
+} */
+
+/* Input fields */
+.login-box input[type="email"],
+.login-box input[type="password"] {
+  width: 100%;
+  padding: 10px;
+  font-size: 14px;
+  border: 1px solid var(--color3);
+  border-radius: 4px;
+  background-color: white;
+  color: #333;
+}
+
+/* Small links like 'Forgot password' */
+.link-sm {
+  display: inline-block;
+  margin-top: 5px;
+  font-size: 13px;
+  color: var(--color4);
+  text-decoration: none;
+}
+
+.link-sm:hover {
+  text-decoration: underline;
+} */
+
+/* Password field wrapper for 'Show' button */
+.password_field {
+  position: relative;
+  margin-right: 65px;
+}
+.password-field {
+  position: relative;
+}
+
+.password-field span {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  font-size: 13px;
+  color: var(--color4);
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+/* Submit button */
+.btn-login {
+  width: 100%;
+  margin-top: 25px;
+  padding: 12px;
+  background-color: var(--color3);
+  border: none;
+  font-size: 16px;
+  color: white;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background 0.3s ease;
+}
+
+.btn-login:hover {
+  background-color: var(--color4);
+}
+
+/* Info and account link below the form */
+.new-account {
+  font-size: 13px;
+  margin-top: 20px;
+  color: var(--color4);
+  text-align: left;
+}
+
+.new-account a {
+  color: var(--color4);
+  text-decoration: none;
+}
+
+.new-account a:hover {
+  text-decoration: underline;
+}
+
+.info-icon {
+  margin-right: 5px;
+}
+
+/* Css for signup and login page*/
+.login-body,
+.signup-body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: white;
+  color: var(--color4);
+}
+.login-content,
+.updatedetails_body,
+.signup-content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 20px;
+}
+
+#idnumber-div {
+  display: none;
+}
+
+
+.login-container,
+.signup-container {
+  margin-bottom: 25px;
+  background-color: var(--color5);
+  padding: 40px;
+  border-radius: 20px;
+  border: 1px solid var(--color3);
+  width: 350px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+  margin-top: 40px;
+}
+
+.signup-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.signup-form input,
+.signup-form select {
+  padding: 10px;
+  margin: 10px 0;
+  border: none;
+  border-bottom: 2px solid var(--color4);
+  background: transparent;
+  font-size: 14px;
+}
+
+.signup-form select {
+  width: 160px;
+  border: 2px solid var(--color3);
+  background-color: var(--color2);
+  border-radius: 8px;
+}
+.errorlist {
+  color: red;
+  font-size: 0.9em;
+  margin-top: 4px;
+}
+
+.signup-form label {
+  color: black;
+}
+
+.button {
+  font-size: 18px; 
+  padding: 18px;
+  margin: 20px;
+  border: none;
+  color: var(--text-color);
+  background: linear-gradient(to right, var(--color3), var(--color4));
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.button:hover {
+  background: linear-gradient(var(--color4), var(--color3));
+}
+
+.signup-heading{
+  align-items: center;
+  text-align: center;
+}
+
+
+
+
+.login-content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 40px;
+}
+
+.login-heading {
+  text-align: center;
+  margin-bottom: 20px;
+  color: var(--color4);
+}
+
+.login-container form {
+  display: flex;
+  flex-direction: column;
+}
+
+.login-container label {
+  margin-top: 15px;
+  margin-bottom: 5px;
+  color: black;
+}
+
+.login-container input,
+.login-container select {
+  padding: 10px;
+  border: none;
+  border-bottom: 2px solid var(--color4);
+  background: transparent;
+  font-size: 14px;
+}
+
+
+.password-field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.password-field span {
+  cursor: pointer;
+  font-size: 12px;
+  padding-left: 10px;
+  color: var(--color3);
+}
+
+.link-sm {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--color4);
+  text-decoration: none;
+  align-self: flex-start;
+}
+
+.link-sm:hover {
+  text-decoration: underline;
+}
+
+.btn-login {
+  font-size: 18px;
+  padding: 15px;
+  margin: 20px 0;
+  border: none;
+  color: var(--text-color);
+  background: linear-gradient(to right, var(--color3), var(--color4));
+  cursor: pointer;
+  transition: 0.3s ease;
+  border-radius: 10px;
+}
+
+.btn-login:hover {
+  background: linear-gradient(var(--color4), var(--color3));
+}
+
+.new-account {
+  font-size: 14px;
+  text-align: center;
+  margin-top: 15px;
+}
+
+.info-icon {
+  margin-right: 5px;
+}
+/* css for the admin.html */
+.dashboard-body {
+  color: inherit;
+  text-decoration: none;
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #e9e9e9;
+  color: #333;
+}
+
+.welcome-text {
+  color: white;
+  font-weight: bold;
+}
+
+.logout-btn {
+  padding: 8px 16px;  
+  background-color: #d1e7d3;
+  color: #2f4f4f;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.logout-btn:hover {
+  background-color: #c0dac8;
+}
+
+
+/* Dashboard grid layout */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  padding: 40px;
+}
+
+.card a, .card a:visited, .card a:hover {
+  text-decoration: none !important;
+  color: inherit !important;
+  display: block;
+}
+
+
+.dashboard-card {
+
+  text-decoration: none;       
+  color: inherit;             
+  display: block; 
+  background-color: #b6e7b2;
+  padding: 25px;
+  font-size: 18px;
+  font-weight: bold;
+  text-align: center;
+  border-radius: 10px;
+  box-shadow: 2px 2px 8px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-4px);
+  cursor: pointer;
+}
+/*for resident management*/
+.resident-table table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0px 3px 6px rgba(0,0,0,0.1);
+}
+.resident-table thead {
+  background-color: var(--color3);
+}
+.resident-table th, .resident-table td {
+  border: 1px solid #ccc;
+  padding: 10px;
+  text-align: center;
+}
+.back-button {
+  padding: 8px 16px;  
+  background-color: #d1e7d3;
+  color: #2f4f4f;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.add-btn {
+  padding: 5px 15px;
+  background-color: #c4d6c1;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+/* Room Allocation Table */
+.room-table table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0px 3px 6px rgba(0, 0, 0, 0.1);
+}
+
+.room-table thead {
+  background-color: var(--color3);
+}
+
+.room-table th,
+.room-table td {
+  border: 1px solid #ccc;
+  padding: 10px;
+  text-align: center;
+}
+
+.room-table th {
+  font-weight: bold;
+}
+
+.room-table td.status-occupied {
+  background-color: #f8d7da;
+  color: #842029;
+  font-weight: bold;
+}
+
+.room-table td.status-available {
+  background-color: #d1e7dd;
+  color: #0f5132;
+  font-weight: bold;
+}
+.room-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.room-header h2 {
+  margin: 0;
+}
+
+.room-header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.add_room_button {
+  padding: 10px 20px;
+  background-color: #d1e7d3;
+  color: #333;
+  border: none;
+  border-radius: 20px;
+  font-weight: bold;
+  text-decoration: none;
+  box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
+  margin-top: 5px;
+}
+
+.add_room_button:hover {
+  background-color: #d5d5d5;
+  color: #000;
+}
+
+.filter-select {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  background-color: #f4f4f4;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+
+
+
+ /* css for client.html */
+ .avatar-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  cursor: pointer;
+}
+
+.avatar-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 2px solid #4caf50; /* Green border for styling */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.avatar-icon:hover {
+  transform: scale(1.1); /* Slightly enlarge the avatar on hover */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Add a shadow effect */
+}
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  padding: 20px;
+  color: black;
+}
+
+.card {
+  background: #b6e7b2;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  background: #a3d89c;
+  transform: scale(1.05);
+  
+}
+
+.card h2 {
+  margin-bottom: 10px;
+}
+
+/* Modal Styles client */
+.modal {
+  display: none; 
+  position: fixed; 
+  top: 110px; 
+  right: 20px; 
+  box-shadow: 0 10px 10px rgba(0, 0, 0, 0.2);
+
+  border-radius: 10px;
+  width: 300px;
+}
+
+.modal-content {
+  background: white;
+  padding: 20px;
+}
+
+/*Update details*/
+.updatedetails_body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  
+  
+}
+.updatedetails_container {
+  margin-bottom: 25px;
+  background-color: var(--color5);
+  padding: 40px;
+  border-radius: 20px;
+  border: 1px solid var(--color3);
+  width: 350px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+  margin-top: 40px;
+  align-content: center;
+  width: 40em;
+  font: 20px sans-serif;
+}
+.updateForm {
+display: flex;
+flex-direction: column;
+padding: 20px;
+}
+
+.updateForm label {
+margin-top: 10px;
+color: black;
+}
+
+.updateForm input {
+padding: 10px;
+margin-top: 5px;
+border-radius: 5px;
+border: 1px solid #ccc;
+font-size: 15px;
+}
+
+.updateForm button {
+margin-top: 20px;
+padding: 10px;
+background-color: var(--color3);
+color: white;
+border: none;
+border-radius: 5px;
+cursor: pointer;
+font: 20px sans-serif;
+}
+
+.updateForm button:hover {
+background-color: var(--color4);
+}
+
+.btn {
+padding: 8px 16px;  
+background-color: #d1e7d3;
+color: #2f4f4f;
+border-radius: 6px;
+text-decoration: none;
+font-weight: bold;
+}
+
+
+ /* Resident Management */
+ .dashboard-mains {
+  display: flex;
+  align-items: flex-start;
+  padding: 5rem;
+  padding-top: 2rem;
+ }
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f4f4f4;
+    color: #333;
+  }
+
+  .summary-section h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #000000;
+    margin: 0;
+  }
+  
+  .summary-section small {
+    display: block;
+    font-size: 1.25rem;
+    font-weight: 400;
+    color: #666666;
+    margin-top: 0.25rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  
+  header.staff-header {
+    background-color: #b6d0c1;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .logo {
+    height: 50px;
+  }
+  
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+  }
+  
+  .avatar-container {
+    display: flex;
+    align-items: center;
+  }
+  
+  .avatar-icon {
+    border-radius: 50%;
+    margin-left: 1rem;
+  }
+  
+  .dashboard-main {
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+    padding: 2rem;
+  }
+  
+/* Left side: Summary + Table */
+.summary-section {
+    flex: 0 0 100%; /* Try adjusting this % to control column width */
+    max-width: 100%;
+  }
+  
+  .h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    align-content: center;
+  }
+
+
+  .top-summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 2rem;
+  }
+  
+  .summary-section .datas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(180px, 1fr)); /* adjust 180px if needed */
+    gap: 1.5rem;
+    width: 90%;
+    max-width: 45%;
+    box-sizing: border-box;
+  }
+
+   .data{
+   background: #e0e0e0;
+   padding: 2.5rem;
+   border-radius: 8px;
+   box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+   transition: box-shadow 0.3s ease, transform 0.3s ease;
+   display: flex;
+   flex-direction: column;
+   justify-content: center;
+   height: 160px;}
+  
+  .data:hover {
+    box-shadow: 4px 6px 15px rgba(0, 0, 0, 0.3);
+    transform: scale(1.03);
+  }
+  
+
+    .data h3 {
+      font-size:1.4rem;
+      margin: 0 auto; /* centers horizontally */
+      text-align: center; /* optional if inside block */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 25%; /* optional if vertically centering inside a fixed height box */
+      color: #595555;
+    }
+    
+  
+  .data p {
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin: 0rem;
+    color: white;
+  }
+  
+  .data .change {
+    font-size: 0.7rem;
+    background: #fff;
+    margin-left: 5%;
+    padding: 2% 2%;
+    align-self: flex-start;
+    color: #afafaf;
+    box-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+  }
+
+/* Right side: Calendar */
+.calendar-section {
+    flex: 0 0 50%;  /* Adjust this to 28%, 32%, etc., as needed */
+    background: #fff;
+    padding: 1%;
+    padding-top: 1.8rem;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+    align-self: flex-start;
+    border-radius: 8px;
+  }
+
+  .calendar-header { /*Calender size adjustment*/
+    margin: 5%;
+  }
+
+  .calendar-header .month {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #b1caba;
+    margin-left: 60%; /* Added spacing between Calendar and May 2025 */
+  }
+  
+  .calendar-days {
+    display: flex;
+    flex-wrap: wrap;            /* Ensure wrapping if needed */
+    justify-content: center;
+    margin: 1rem 0;             /* Top and bottom spacing */
+    padding: 0 1rem;            /* Optional horizontal padding */
+    max-width: 100%;            /* Prevent overflow */
+    width: 100%;
+  }
+
+
+  .day {
+    text-align: center;
+    padding: 5.5% 6%;
+    margin: 0.9%;
+    background: #e7e7e7;
+    font-weight: bold;
+    font-size: larger;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  }
+
+  .day:hover {
+    box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.2);
+    transform: scale(1.05);
+  }
+  
+  .day.active {
+    background: #c2e3c2;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    padding: 5.5% 7%;
+    font-size: x-large;
+  }
+  
+  .schedule .event {
+    background: #f1f1f1;
+    border-radius: 5px;
+    box-shadow: 1px 1px 3px rgba(0,0,0,0.05);
+    margin: 3%;
+    padding: 2%;
+    padding-left: 4%;
+  }
+  
+  .table-section {
+    width: 45%;
+    max-width: 70%;
+    margin-top: 0;
+  }
+  
+  .search-bar {
+    padding: 0.5rem;
+    width: 100%;
+    max-width: 300px;
+    margin-bottom: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+  
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+  }
+  
+  thead {
+    background-color: #e0e0e0;
+  }
+  
+  thead th, tbody td {
+    padding: 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+  }
+  
+
+  .calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+    margin-top: 0.5rem;
+  }
+  
+  .calendar-title-left {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #595555;
+  }
+
+  /*Service Tracking*/
+  .calendar-container {
+    width: fit-content;
+    margin: 3rem;
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    
+
+    /* New additions for visual partition */
+    background-color: #f7f7f7;    /* Light background */
+    padding: 3rem 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1); /* soft shadow to separate */
+    border-left: 4px solid #d0d0d0;       /* optional: column divider line */
+    }
+
+    .calendar-container {
+      width: 600px;               /* Allow it to shrink to fit content */
+      max-width: 650px;          /* adjust size of left column*/
+      flex: 0 1 auto;            /* Don't force it to grow */
+      margin-right: 2rem;        /* Optional spacing from calendar-widget */
+    }
+    
+
+
+  .calendar-title-month {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #b1caba;
+    margin-left: 25%;
+    }  /*Adjust the gap between right title*/
+
+
+    .calendar-title-event {
+        font-size: 1.9rem;
+        font-weight: bold;
+        color: #333;
+        margin-right: 11rem ;
+    }
+
+    .calendarDays {
+    margin: 10rem;
+    margin-right: 12rem;
+    margin-top: 0rem;
+    margin-bottom: 1.5rem;
+    width: 100%;
+    max-width: 100%;
+    }
+
+    .event-timeline {
+        display: flex;
+        align-items: flex-start;
+        justify-content: flex-start;
+        gap: 2rem; /* spacing between time-column and event-column */
+        width: 50%;
+        flex-wrap: nowrap; /* prevent children from stacking */
+      }
+      
+      .time-column {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        position: relative;
+        border-right: 2px solid #ccc; /* grey vertical line */
+        padding-top: 18%;
+      }
+      
+      .time-label {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: #aaa;
+        margin: 44%;
+        display: flex;
+        white-space: nowrap; /* Prevents text from breaking into a new line */
+        min-width: 70px; /* Ensures enough space for "10:00 AM" */
+        margin-right: 45%;
+      }
+      
+      .event-column {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box; /* ensures padding doesn't overflow */
+      }
+      
+      .event-slot {
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+        width: 100%;
+        max-width: 100%;
+      }
+      
+      .event-box {
+        white-space: nowrap;      /* Prevents wrapping */
+        display: flex;            /* Keeps span and text aligned */
+        justify-content: space-between; /* Push name and info apart */
+        align-items: center;
+        padding: 0.5rem 1.7rem;
+        background-color: #f0f0f0;
+        border-radius: 5px;
+        overflow: hidden;         /* Prevents overflow messiness */
+        text-overflow: ellipsis;  /* Adds "..." if text overflows */
+      }
+      
+      
+      .event-info {
+        background: #fff;
+        padding: 0.2rem 0.5rem;
+        font-size: 0.8rem;
+        border-radius: 4px;
+        font-weight: normal;
+        color: #333;
+        margin: 8%;
+      }
+
+      .staff-name {
+        font-size: 1.4rem;        /* Adjust for larger size */
+        font-weight: 700;         /* Bold font */
+        color: #817878;              /* Solid black */
+        font-family: 'Segoe UI', sans-serif; /* Consistent with UI */
+        letter-spacing: 0.5px;    /* Slight spacing between letters */
+        padding-left: 3%;
+      }
+
+      .calendar-wrapper {
+        display: flex;
+        justify-content: center;   /* ⬅️ Centers horizontally */
+        gap: 1rem;                 /* ⬅️ Reduces space between the two boxes */
+        align-items: flex-start;
+        margin: 0 auto;            /* ⬅️ Optional: ensures full wrapper is centered in page */
+        width: fit-content;        /* ⬅️ Prevents it from stretching across the screen */
+      }
+      
+      
+      
+      .calendar-container {
+        flex: 1;
+        margin-top: 1rem;
+      }
+
+      .calendar-widget {
+        background-color: #f9f9f9;
+        padding: 2rem; /* Increase padding */
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        max-width: 500px; /* Increase the overall container size */
+        font-size: 1.1rem; /* Make text a bit larger */
+        margin-top: 1rem;
+      }
+
+      .calendar-weekdays,
+      .calendar-dates {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        text-align: center;
+        font-weight: 600;
+        color: #aaa;
+        margin-bottom: 0.5rem;
+        gap: 0.5rem;
+      }
+      
+      .calendar-dates div {
+        padding: 10px;
+        border-radius: 50%;
+        margin: 5px;
+        background-color: transparent;
+        color: #bfbfbf;
+        font-weight: 500;
+      }
+      
+      .calendar-dates div.today {
+        background-color: #b2d8b2;
+        color: #fff;
+        font-weight: 700;
+        box-shadow: 2px 4px 6px rgba(0, 0, 0, 0.2);
+      }
+      
+/*Billing & Invoice*/
+.billing-main {
+  display: flex;
+  gap: 2rem;
+  padding: 2rem;
+}
+
+/* Left side: Billing List */
+.billing-list {
+  flex: 1;
+  padding-left: 5%;
+}
+
+.search-bar {
+  width: 100%;
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+  background-color: #eaeaea;
+}
+
+#billing-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem; /* or reduce it to 0.5rem if you want cards closer together */
+    width: 85%; /* shrink to fit the content */
+  }
+  
+
+.billing-card {
+  background-color: white;
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.15);
+  max-width: 550px;
+}
+
+
+.avatar-circle {
+  width: 80px;
+  height: 80px;
+  background-color: #ddd;
+  border-radius: 50%;
+  margin-right: 1.5rem;
+}
+
+.billing-info {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  color: #666;
+  font-size: 1rem;
+}
+
+
+.staff-name {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #333;
+}
+
+.staff-id {
+  color: #888;
+  font-size: 1rem;
+  margin-top: 0.25rem;
+  margin-left: 3%;
+}
+
+.balance-label {
+  font-weight: 500;
+  margin-right: 0.25rem;
+}
+
+.balance-value {
+  font-weight: 500;
+  color: #666;
+}
+
+.download-btn {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.download-btn img {
+  width: 24px;
+  height: 24px;
+}
+
+.right-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+
+/*invoice img*/
+.invoice-preview {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 1%;
+  padding-right: 5%;
+}
+
+.invoice-img {
+  max-width: 100%;
+  height: auto;
+  padding: 1rem; /* Adjust this value as needed */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  background-color: #f4f4f4;
+  border-radius: 0.5rem;
+}
+
+/*STAFF APPOINTMENT STYLES */
+
+body, html {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f8f8f8;
+}
+
+/* Header */
+.dashboard-header {
+  background-color: #a8cbb7;
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo-box {
+  background-color: white;
+  padding: 8px 12px;
+  border-radius: 4px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+.logo-box p {
+  font-size: 12px;
+  color: #333;
+  margin: 0;
+  text-align: left;
+  line-height: 1.4;
+}
+
+.dashboard-title {
+  color: white;
+  font-size: 22px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.staff-dashboard a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* Welcome box */
+.welcome-box {
+  padding: 20px;
+}
+
+/* Card Sections */
+.care-card {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  margin: 20px;
+  padding: 20px;
+}
+
+/* Table Styles */
+.inventory-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.inventory-table th,
+.inventory-table td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: center;
+}
+
+.inventory-table th {
+  background-color: #f4f4f4;
+}
+
+/* Search Bar Styles */
+.search-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 0;
+  background-color: transparent;
+}
+
+.search-bar input {
+  width: 60%;
+  padding: 10px 14px;
+  border: 1px solid #ccc;
+  border-radius: 25px;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.3s ease;
+  background-color: #fff;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.search-bar input:focus {
+  border-color: #5ca4a9;
+  box-shadow: 0 0 5px rgba(92, 164, 169, 0.5);
+}
+/* Staff List Styles */
+.staff-list {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  padding: 15px 20px;
+  margin: 20px;
+  float: right;
+  width: 280px;
+}
+
+.staff-list ul {
+  list-style: none;
+  padding: 0;
+}
+
+.staff-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+}
+
+.staff-list small {
+  display: block;
+  font-size: 10px;
+  color: #777;
+}
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+/* Page-specific background for prescription page */
+body.page-prescription {
+  background-color: #d9d9d9;
+}
+
+/* Header specific to prescription page */
+.page-prescription .header {
+  background-color: #88a897;
+  color: white;
+  padding: 20px;
+  text-align: center;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+/* Other page-specific styles */
+.page-prescription .table-container {
+  background-color: #88a897;
+  margin: auto;
+  max-width: 700px;
+  padding: 20px;
+  border: 2px solid #444;
+  box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.page-prescription .table-container h2 {
+  color: black;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.page-prescription table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: white;
+}
+
+.page-prescription thead th {
+  background-color: white;
+  color: black;
+  font-weight: bold;
+  text-align: left;
+  padding: 10px;
+  border-bottom: 2px solid #000;
+}
+
+.page-prescription tbody td {
+  padding: 10px;
+  border-bottom: 1px solid #ccc;
+}
+
+.page-prescription tbody td a img {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+}
+/*billing css*/
+body.page-billing {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #d9d9d9;
+}
+
+.page-billing .header {
+  background-color: #88a897;
+  color: white;
+  padding: 20px;
+  text-align: center;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.page-billing .table-container {
+  background-color: #88a897;
+  margin: auto;
+  max-width: 700px;
+  padding: 20px;
+  border: 2px solid #444;
+  box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.page-billing .table-container h2 {
+  color: black;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.page-billing table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: white;
+}
+
+.page-billing thead th {
+  background-color: white;
+  color: black;
+  font-weight: bold;
+  text-align: left;
+  padding: 10px;
+  border-bottom: 2px solid #000;
+}
+
+.page-billing tbody td {
+  padding: 10px;
+  border-bottom: 1px solid #ccc;
+}
+
+.page-billing .download-icon {
+  width: 10px;
+  height: 10px;
+  object-fit: contain;
+  cursor: pointer;
+}
+
+/* Emergency Contacts Page Styling */
+body.page-emergency {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #d9d9d9;
+}
+
+.page-emergency .header {
+  background-color: #88a897;
+  color: white;
+  padding: 20px;
+  text-align: center;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.page-emergency .table-container {
+  background-color: #88a897;
+  margin: auto;
+  max-width: 700px;
+  padding: 20px;
+  border: 2px solid #444;
+  box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.page-emergency .add-btn {
+  display: block;
+  margin: 10px auto 20px auto;
+  padding: 10px 20px;
+  background-color: #e74c3c;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.page-emergency table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: white;
+}
+
+.page-emergency thead th {
+  background-color: white;
+  color: black;
+  font-weight: bold;
+  text-align: left;
+  padding: 10px;
+  border-bottom: 2px solid #000;
+}
+
+.page-emergency tbody td {
+  padding: 12px 10px;
+  font-weight: bold;
+  border-bottom: 1px solid #ccc;
+}
+
+.page-emergency .delete-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.page-emergency .trash-icon {
+  background-color: black;
+  padding: 6px;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+}
+
+.page-emergency .popup-form {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: white;
+  padding: 20px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+  border-radius: 8px;
+  z-index: 9999;
+}
+
+.page-emergency .popup-form input {
+  display: block;
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 8px;
+}
+
+.page-emergency .popup-form button {
+  margin-top: 10px;
+  background-color: #88a897;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* View Billing Page */
+body.page-view-billing {
+  font-family: Arial, sans-serif;
+  background-color: #f3f3f3;
+  padding: 20px;
+}
+
+.page-view-billing .billing-card {
+  background-color: #ffffff;
+  border: 1px solid #ccc;
+  padding: 30px;
+  max-width: 600px;
+  margin: auto;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.page-view-billing h2 {
+  color: #333;
+  text-align: center;
+}
+
+.page-view-billing .info {
+  margin: 20px 0;
+}
+
+.page-view-billing .info strong {
+  display: inline-block;
+  width: 150px;
+}
+/* View Prescription Page */
+body.page-view-prescription {
+  background-color: #f3f3f3;
+  font-family: Arial, sans-serif;
+}
+
+.page-view-prescription .prescription-container {
+  width: 60%;
+  margin: 50px auto;
+  padding: 20px;
+  background-color: #fff;
+  border: 2px solid #88a897;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.page-view-prescription h2 {
+  color: #333;
+  border-bottom: 1px solid #ccc;
+  padding-bottom: 10px;
+}
+
+.page-view-prescription p {
+  font-size: 16px;
+  margin: 10px 0;
+}
+
+.page-view-prescription .back-btn {
+  display: inline-block;
+  margin-top: 20px;
+  text-decoration: none;
+  color: white;
+  background-color: #88a897;
+  padding: 10px 15px;
+  border-radius: 5px;
+}
+
+
+/* Care Providers */
+   /* Style for the search-form */
+   .search-form {
+    display: flex;
+    justify-content: center; /* Center the form horizontally */
+    align-items: center; /* Center the form vertically */
+    margin: 20px auto; /* Add spacing around the form */
+    gap: 10px; /* Add spacing between input and button */
+}
+
+.search-input {
+    width: 50%; /* Make the input field wider */
+    padding: 10px; /* Add padding inside the input */
+    font-size: 16px; /* Increase font size */
+    border: 1px solid #ccc; /* Add a border */
+    border-radius: 5px; /* Rounded corners */
+}
+
+.search-form .btn {
+    padding: 10px 20px; /* Add padding to the button */
+    font-size: 16px; /* Increase font size */
+    background-color: #007bff; /* Button background color */
+    color: white; /* Button text color */
+    border: none; /* Remove border */
+    border-radius: 5px; /* Rounded corners */
+    cursor: pointer; /* Add pointer cursor on hover */
+}
+
+.search-form .btn:hover {
+    background-color: #0056b3; /* Darker shade on hover */
+}
+    /* General Table Styling */
+    .careprovider_table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 20px 0;
+        font-size: 16px;
+        text-align: left;
+    }
+
+    /* Table Header Styling */
+    .careprovider_table thead th {
+        background-color: #4CAF50;
+        color: white;
+        padding: 10px;
+        border: 1px solid #ddd;
+    }
+
+    /* Table Body Styling */
+    .careprovider_table tbody td {
+        padding: 10px;
+        border: 1px solid #ddd;
+        color: black;
+    }
+
+    /* Alternating Row Colors */
+    .careprovider_table tbody tr:nth-child(even) {
+        background-color: #f9f9f9;
+    }
+
+    .careprovider_table tbody tr:nth-child(odd) {
+        background-color: #ffffff;
+    }
+
+    /* Hover Effect */
+    .careprovider_table tbody tr:hover {
+        background-color: #f1f1f1;
+    }
+
+    /* Center Align Text for Empty State */
+    .careprovider_table tbody tr td[colspan="3"] {
+        text-align: center;
+        font-style: italic;
+        color: #888;
+    }
+
+    /* Request appointment */
+    /* Table Styles */
+table.practitioner-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+}
+
+table.practitioner-table th,
+table.practitioner-table td {
+  border: 1px solid #ddd;
+  padding: 10px;
+  text-align: left;
+  color: black;
+}
+
+table.practitioner-table th {
+  background-color:var(--color4);
+  color: white;
+}
+
+table.practitioner-table tr:nth-child(even) {
+  background-color: #f2f2f2;
+}
+
+table.practitioner-table tr:hover {
+  background-color: #ddd;
+}
+
+button.select-btn:hover {
+  background-color: #e65c00;
+}
+
+/* Form Styles */
+form.req_appointment_form {
+  background-color: white;
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+form.req_appointment_form label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+form.req_appointment_form input,
+form.req_appointment_form textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 14px;
+  font-family: sans-serif;
+}
+
+/* Upcoming Appointments */
+   /* title */
+   .upc_appointment_title {
+    text-align: center; /* Centers the text inside the element */
+    margin: 20px auto; /* Adds vertical spacing and centers the element horizontally */
+    font-size: 24px; /* Adjust font size as needed */
+}
+        /*req button*/
+.req_btn {
+    padding: 8px 16px;
+    background-color: #d1e7d3;
+    color: #2f4f4f;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-right: 20px;
+}
+
+        /* Main Content */
+main.upc_appointment_body {
+    padding: 20px;
+    padding-top: 5em;
+}
+
+
+/* Table Styles */
+table.upc_appointment_table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+    background-color: white;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+table.upc_appointment_table th,
+table.upc_appointment_table td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: left;
+    color: black;
+}
+
+table.upc_appointment_table th {
+    background-color: var(--color4);
+    color: white;
+    font-weight: bold;
+}
+
+table.upc_appointment_table tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+table.upc_appointment_table tr:hover {
+    background-color: #ddd;
+}
+
+button.cancel-btn {
+    background-color: #ff0000;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button.cancel-btn:hover {
+    background-color: #cc0000;
+}
+/* Adjust column widths */
+table.upc_appointment_table th:nth-child(1), /* Practitioner column */
+table.upc_appointment_table td:nth-child(1) {
+    width: 20%; /* Adjust as needed */
+}
+
+table.upc_appointment_table th:nth-child(2), /* Date column */
+table.upc_appointment_table td:nth-child(2) {
+    width: 15%; /* Adjust as needed */
+}
+
+table.upc_appointment_table th:nth-child(3), /* Time column */
+table.upc_appointment_table td:nth-child(3) {
+    width: 15%; /* Adjust as needed */
+}
+
+table.upc_appointment_table th:nth-child(4), /* Note column */
+table.upc_appointment_table td:nth-child(4) {
+    width: 30%; /* Adjust as needed */
+}
+
+table.upc_appointment_table th:nth-child(5), /* Action column */
+table.upc_appointment_table td:nth-child(5) {
+    width: 10%; /* Adjust as needed */
+}
+
+table.upc_appointment_table th:nth-child(6), /* Status column */
+table.upc_appointment_table td:nth-child(6) {
+    width: 10%; /* Adjust as needed */
+}
