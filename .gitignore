@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Django
+db.sqlite3
+*.log
+local_settings.py
+
+# Virtual Environment
+venv/
+env/
+ENV/
+
+# Environment variables
+.env
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE / Editor
+.vscode/
+.idea/
+
+# Static files (optional if generated)
+staticfiles/
+
+# Media uploads (if any)
+media/
+
+# Migrations (OPTIONAL - only if you want clean repo)
+# software_project_app/migrations/*
+# !software_project_app/migrations/__init__.py
