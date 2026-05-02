@@ -1,0 +1,49 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Update Details</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}" />
+</head>
+<body class="signup-body">
+    <header>
+    <nav>
+        <img
+            src="{% static 'Logo.png' %}"
+            alt="Aged Care Management System"
+            id="logo"
+            class="logo"
+        />
+        <h1 class="upc_appointment_title">Your Upcoming Appointment</h1>
+        <a href="{% url 'req_appointment' %}" class="req_btn">Request Appointment</a>
+        <a href="{% url 'client' %}" class="btn">Back to Client dashboard</a>
+    </nav>
+    </header>
+    <main class="upc_appointment_body">
+    <table class="upc_appointment_table">
+        <thead>
+            <tr>
+                <th>Practitioner</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Note</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Jack Wilkinson</td>
+                <td>20/05/2025</td>
+                <td>15:00</td>
+                <td></td>
+                <td>Scheduled</td>
+                <td><button class="cancel-btn">Cancel</button></td>
+            </tr>
+        </tbody>
+    </table>
+    </main>
+</body>
+</html>

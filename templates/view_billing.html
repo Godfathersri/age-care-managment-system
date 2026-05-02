@@ -1,0 +1,22 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Billing Details</title>
+  <link rel="stylesheet" href="{% static 'style.css' %}">
+
+</head>
+<body class="page-view-billing">
+  <div class="card">
+    <h2>Billing Information</h2>
+    <div class="info"><strong>Client Name:</strong> {{ billing.client.user.get_full_name }}</div>
+    <div class="info"><strong>Date Issued:</strong> {{ billing.date_issued }}</div>
+    <div class="info"><strong>Service:</strong> {{ billing.service_discription }}</div>
+    <div class="info"><strong>Amount:</strong> ${{ billing.amount }}</div>
+    <div class="info"><strong>Status:</strong> {{ billing.status }}</div>
+    <br>
+    <a class="back-btn" href="{% url 'client' %}">Back to Dashboard</a>
+  </div>
+</body>
+</html>

@@ -1,0 +1,65 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Care Logs</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}" />
+</head>
+<body class="dashboard-body">
+
+    <header>
+        <nav>
+            <img src="{% static 'Logo.png' %}" alt="Aged Care Management System" id="logo" class="logo" />
+            <a href="/staff/" class="back-button">Back to Staff Dashboard</a>
+        </nav>
+    </header>
+
+    <main class="staff-main">
+        <div class="room-header">
+            <h2>Care Logs</h2>
+            <div class="room-header-right">
+                <a href="#" class="add_room_button">Add Care Log</a>
+            </div>
+        </div>
+
+        <div class="resident-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Client Name</th>
+                        <th>Client ID</th>
+                        <th>Gender</th>
+                        <th>Age</th>
+                        <th>Registration Time</th>
+                        <th>Registration Date</th>
+                        <th>Note</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for log in carelogs %}
+                    <tr>
+                        <td>{{ log.id }}</td>
+                        <td>{{ log.name }}</td>
+                        <td>{{ log.client_id }}</td>
+                        <td>{{ log.gender }}</td>
+                        <td>{{ log.age }}</td>
+                        <td>{{ log.registration_time }}</td>
+                        <td>{{ log.registration_date }}</td>
+                        <td>{{ log.note }}</td>
+                        <td>{{ log.status }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="9">No care logs found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </main>
+</body>
+</html>

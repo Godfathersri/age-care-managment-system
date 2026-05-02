@@ -1,0 +1,95 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aged Care Management System signup system</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}" />
+    <script src="{% static "script.js" %}"></script>
+  </head>
+  <body class="signup-body">
+    <header>
+      <nav>
+        <img
+          src="{% static 'Logo.png' %}"
+          alt="Aged Care Management System"
+          id="logo"
+          class="logo"
+        />
+        <h1>Sign Up Page</h1>
+        <li><a href="/index">Home</a></li>
+        <li><a href="/login">Log In</a></li>
+        <li><a href="/signup">Sign Up</a></li>
+      </nav>
+    </header>
+    <main class="signup-content">
+      <div class="signup-container">
+        <h1 class="signup-heading">Sign Up</h1>
+        {% if error %}
+        <p style="color: red;">{{ error}}</p>
+        {% endif %}
+        {% if form.non_field_errors %}
+        <ul class="errorlist">
+          {% for error in form.non_field_errors %}
+            <li style="color:red;">{{ error }}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+        <form class="signup-form" id="signup-form" method="POST" action="/signup/">
+          {% csrf_token %}
+          <div>
+            <label for="role">What are you signup for:</label>
+            <select name="role" id="role" required>
+              <option value="">--Select Roles--</option>
+              <option value="Client">Customer</option>
+              <option value="Staff">Staff</option>
+              <option value="Admin">Admin</option>
+            </select>
+          </div>
+          <div>
+            <label for="first_name">First Name</label>
+            {{form.first_name.errors}}
+            <input type="text" id="f_name" name="first_name" required />
+          </div>
+          <div>
+            <label for="last_name">Last Name</label>
+            {{form.last_name.errors}}
+            <input type="text" id="l_name" name="last_name" required />
+          </div>
+          <div>
+            <label for="email">Email:</label>
+            {{ form.email }}
+            {{ form.email.errors }}
+          </div>
+          <div>
+            <label for="password">Password:</label>
+            {{form.password.errors}}
+            <input type="password" id="password" name="password" required />
+          </div>
+          <div>
+          <label for="confirm_password">Confirm Password:</label>
+          {{ form.confirm_password }}
+          {{ form.confirm_password.errors }}
+        </div>
+          <div>
+            <label for="dateofbirth">Date of Birth:</label>
+            {{ form.date_of_birth.errors }}
+            {{ form.date_of_birth }}
+          </div>
+          <div>
+          <label for="phone_number">Phone Number:</label>
+          {{ form.phone_number }}
+          {{ form.phone_number.errors }}
+          </div>
+          <div id="idnumber-div">
+            <label for="id_number">Id Number:</label>
+            <input type="text" id="idnumber" name="id_number"/>
+          </div>
+
+          <button type="submit" class="button" onclick>Sign up</button>
+        </form>
+      </div>
+    </main>
+  </body>
+</html>

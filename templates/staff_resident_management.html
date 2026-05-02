@@ -1,0 +1,80 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Resident Management</title>
+  <link rel="stylesheet" href="{% static 'style.css' %}"/>
+  <script defer src="{% static 'calendar.js' %}"></script>
+</head>
+<body class="staff-body">
+  <header class="staff-header">
+    <nav>
+      <img src="{% static 'Logo.png' %}" alt="Aged Care Management System" id="logo" class="logo"/>
+      <h1>RESIDENT MANAGEMENT</h1>
+      <div>
+        <span class="welcome-text">
+          <a href="{% url 'staff_dashboard' %}">Staff Dashboard</a>
+        </span>
+      </div>
+    </nav>
+  </header>
+
+
+  </header><main class="dashboard-mains">
+    <section class="summary-section">
+      <h2>John Wee<br><small>Welcome to Age Care Management Dashboard</small></h2>
+  
+      <div class="top-summary-row">
+        <div class="datas">
+          <div class="data">
+            <h3>Total Patients</h3>
+            <p>2500+ <span class="change">11.3% Last Month</span></p>
+          </div>
+          <div class="data">
+            <h3>Total Appointment</h3>
+            <p>256+ <span class="change">10.1% Last Month</span></p>
+          </div>
+          <div class="data">
+            <h3>Total Surgery</h3>
+            <p>320+ <span class="change">16.7% Last Month</span></p>
+          </div>
+          <div class="data">
+            <h3>Total Revenue</h3>
+            <p>1230$ <span class="change">20.8% Last Month</span></p>
+          </div>
+        </div>
+          
+        <section class="calendar-section">
+            <div class="calendar-header">
+                <div class="calendar-title-left">Calendar</div>
+                <div class="calendar-title-right month">May 2025</div>
+              </div>
+
+            <div class="calendar-days" id="calendar-days"></div>
+            <script src="calender.js"></script> <!-- Load this in your HTML file -->
+
+          <div class="schedule">
+            <div class="event">
+              <h3>Heart Surgery</h3>
+              <p>10 AM - 11 PM<br>Peter L - #13244</p>
+            </div>
+            <div class="event">
+              <h3>Lunch Break</h3>
+              <p>1 PM - 2 PM</p>
+            </div>
+            <div class="event">
+              <h3>Consultation</h3>
+              <p>10 AM - 1 PM<br>Celia S - #10584</p>
+            </div>
+          </div>
+        </section>
+      </div> <!-- CLOSE flex row here -->
+    </section>
+          <!-- Dynamic data goes here -->
+        </tbody>
+      </table>
+    </section>
+  </main>
+  

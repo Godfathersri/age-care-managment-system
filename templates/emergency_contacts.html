@@ -1,0 +1,64 @@
+{% load static %} 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emergency Contacts</title>
+  <link rel="stylesheet" href="{% static 'style.css' %}" />
+  <script>
+    function toggleForm() {
+      const form = document.getElementById('popup-form');
+      form.style.display = form.style.display === 'block' ? 'none' : 'block';
+    }
+  </script>
+</head>
+<body class="page-emergency">
+  <div class="header">EMERGENCY CONTACTS</div>
+   <a class="back-btn" href="{% url 'client' %}">Back to Dashboard</a>
+  <br>
+  <div class="table-container">
+    <button class="add-btn" onclick="toggleForm()">+ ADD CONTACT</button>
+
+    <div id="popup-form" class="popup-form">
+      <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+       
+        <button type="submit">Add Contact</button>
+        <button type="button" onclick="toggleForm()">Cancel</button>
+      </form>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Phone</th>
+          <th>Relationship</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for contact in contacts %}
+        <tr>
+          <td>{{ contact.name }}</td>
+          <td>{{ contact.phone }}</td>
+          <td>{{ contact.relation }}</td>
+          <td>
+            <form method="post" action="{% url 'delete_contact' contact.id %}" style="display:inline">
+              {% csrf_token %}
+              <button class="delete-btn" type="submit">
+                <img src="{% static 'trash.png' %}" alt="Delete" width="24" height="24">
+              </button>
+            </form>
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4">No emergency contacts added yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

@@ -1,0 +1,39 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="{% static 'style.css' %}" />
+</head>
+<body class="dashboard-body">
+  <header >
+    <nav>
+      <img
+      src="{% static 'Logo.png' %}"
+      alt="Aged Care Management System"
+      id="logo"
+      class="logo"
+    />
+    <h1>Administrator Dashboard</h1>
+    <div>
+      {% if request.user.is_authenticated %}
+        <span class="welcome-text">Welcome, {{ request.user.first_name }}</span>
+      {% endif %}
+      <a href="{% url 'logout' %}" class="logout-btn">Logout</a>
+    </div>
+    </nav>
+  </header>
+
+  <main class="dashboard-grid">
+    <a href="/resident/" class="dashboard-card">Resident Management</a>
+    <a href="/management/" class="dashboard-card">Staff Management</a>
+    <a href="/tracking/" class="dashboard-card">Service Tracking</a>
+    <a href="/scheduling/" class="dashboard-card">Staff Scheduling</a>
+    <a href="/inventory/" class="dashboard-card">Inventory & Supplies</a>
+    <a href="/rooms/" class="dashboard-card">Facility & Room Allocation</a>
+    <a href="/invoice/" class="dashboard-card">Billing & Invoice</a>
+  </main>
+</body>
+</html>

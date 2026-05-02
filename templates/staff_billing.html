@@ -1,0 +1,60 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Service Tracking</title>
+  <link rel="stylesheet" href="{% static 'style.css' %}"/>
+</head>
+<body class="staff-body">
+  <header class="staff-header">
+    <nav>
+      <img src="{% static 'Logo.png' %}" alt="Aged Care Management System" id="logo" class="logo"/>
+      <h1>BILLING & INVOICE</h1>
+      <div>
+        <span class="welcome-text">
+        <a href="{% url 'staff_dashboard' %}">Staff Dashboard</a>
+        </span>
+      </div>
+    </nav>
+  </header>
+
+  <main class="billing-main">
+    <section class="billing-list">
+      <input type="text" placeholder="Search Job Role, Name" class="search-bar" />
+  
+      <div id="billing-cards">
+        {% for bill in bills %}
+          <div class="billing-card">
+            <div class="avatar-circle"></div>
+      
+            <div class="billing-info">
+              <div class="staff-name"><strong>{{ bill.client.user.get_full_name }}</strong></div>
+              <div class="staff-id">#{{ bill.client.client_id }}</div>
+            </div>
+      
+            <div class="right-side">
+              <button class="download-btn">
+                <img src="{% static 'download_icon.png' %}" alt="Download">
+              </button>
+              <div class="balance-info">
+                <span class="balance-label">Balance: </span>
+                <span class="balance-value">${{ bill.amount }} / TOTAL</span> <!-- replace TOTAL if needed -->
+              </div>
+            </div>
+          </div>
+        {% empty %}
+          <p>No billing records available.</p>
+        {% endfor %}
+      </div>
+      
+          </div>
+        </div>
+    </section>
+  
+    <section class="invoice-preview">
+      <img src="{% static 'invoice.png' %}" alt="Invoice Preview" class="invoice-img"/>
+    </section>
+  </main>
+  

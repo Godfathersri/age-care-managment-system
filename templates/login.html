@@ -1,0 +1,85 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - Aged Care Management System</title>
+  <link rel="stylesheet" href="{% static 'style.css' %}" />
+</head>
+<body class="login-body">
+  <header>
+    <nav>
+      <img
+        src="{% static 'Logo.png' %}"
+        alt="Aged Care Management System"
+        id="logo"
+        class="logo"
+      />
+      <h1>Login Page</h1>
+      <li><a href="/index">Home</a></li>
+      <li><a href="/login">Log In</a></li>
+      <li><a href="/signup">Sign Up</a></li>
+    </nav>
+  </header>
+
+  <main class="login-content">
+    <section class="login-container">
+      <h1 class="login-heading"> SIGN IN</h1>
+
+      <form method="POST" action="/login/">
+        {% csrf_token %}
+        <div>
+          <label for="email">Email or Username</label>
+          <input class="input-container" type="email" id="email" name="email" required />
+          <!-- <a href="#" class="link-sm">Forgot username</a> -->
+        </div>
+
+        <div>
+          <label class="password_field" for="password">Password</label>
+            <input class="input-container" type="password" id="password" name="password" required />
+            <i class="fa fa-eye" id="togglePassword"></i>
+          </div>
+     
+        <a href="#" class="link-sm">Forgot password</a>
+        {% if error %}
+        <p style="color: red;">{{ error }}</p>
+        {% endif %}
+
+        {% if success %}
+        <p style="color: green;">{{ success }}</p>
+        {% endif %}
+          
+        <button type="submit" class="btn-login">Sign in</button>
+        
+        <p class="new-account" style = "color: black">
+          <span class="info-icon">ℹ️</span>
+          <a href="/signup" style = "color: black">Create an Aged Care account</a> if you don’t have one already.
+        </p>
+        
+        <script>
+          document.getElementById('togglePassword').addEventListener('click', function (e) {
+            const password = document.getElementById('password');
+            const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
+            password.setAttribute('type', type);
+            this.classList.toggle('fa-eye-slash');
+          });
+        </script>
+        <style>
+          .password_field {
+            position: relative;
+            margin-right: 65px;
+          }
+          .fa-eye {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+          }
+        </style>
+       
+</body>
+</html>
+
+

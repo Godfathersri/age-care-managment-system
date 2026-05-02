@@ -1,0 +1,73 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Staff Management</title>
+  <link rel="stylesheet" href="{% static 'style.css' %}"/>
+</head>
+<body class="dashboard-body">
+  <header>
+    <nav>
+        <img
+      src="{% static 'Logo.png' %}"
+      alt="Aged Care Management System"
+      id="logo"
+      class="logo"
+        />
+      <ul class="nav-list">
+        <li><a href="/resident/">Resident</a></li>
+        <li><a href="/tracking/">Tracking</a></li>
+        <li><a href="/inventory/">Supplies</a></li>
+        <li><a href="/invoice/">Billing</a></li>
+        <li><a href="/management/">Staff</a></li>
+        <li><a href="/scheduling/">Scheduling</a></li>
+        <li><a href="/rooms/">Allocation</a></li>
+      </ul>
+      <a href="{% url 'admin_dashboard' %}" class="back-button">Back to Dashboard</a>
+    </nav>
+  </header>
+
+  <main class="staff-main">
+    <div class="room-header">
+      <h2>Staff Management</h2>
+    </div>
+    <div class="resident-table">
+      <table>
+        <thead>
+          <tr>
+            <th>First name</th>
+            <th>Last name</th>
+            <th>Email</th>
+            <th>Date of birth</th>
+            <th>Phone number</th>
+            <th>Roles</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for staff in staff_list %}
+          <tr>
+            <td>{{ staff.user.first_name }}</td>
+            <td>{{ staff.user.last_name }}</td>
+            <td>{{ staff.user.email }}</td>
+            <td>{{ staff.user.date_of_birth }}</td>
+            <td>{{ staff.user.phone_number }}</td>
+            <td>{{ staff.staff_role }}</td>
+            <td>
+              <a href="{% url 'edit_staff' staff.id %}"><button>Edit</button></a>
+              <a href="{% url 'delete_staff' staff.id %}" onclick="return confirm('Are you sure you want to delete this staff member?');"><button>Delete</button></a>
+            </td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="7">No staff members found.</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </main>
+</body>
+</html>

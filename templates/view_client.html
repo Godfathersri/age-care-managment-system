@@ -1,0 +1,26 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>View Client</title>
+  <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body class="dashboard-body">
+  <header>
+    <h1>View Client Details</h1>
+    <a href="/resident/">← Back to Residents</a>
+  </header>
+
+  <main>
+    <div class="client-details">
+      <p><strong>First Name:</strong> {{ client.user.first_name }}</p>
+      <p><strong>Last Name:</strong> {{ client.user.last_name }}</p>
+      <p><strong>Email:</strong> {{ client.user.email }}</p>
+      <p><strong>Date of Birth:</strong> {{ client.user.date_of_birth }}</p>
+      <p><strong>Phone Number:</strong> {{ client.user.phone_number }}</p>
+      <p><strong>Room Number:</strong> {{ client.room_number }}</p>
+    </div>
+  </main>
+</body>
+</html>

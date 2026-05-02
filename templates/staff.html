@@ -1,0 +1,97 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Staff Dashboard - Aged Care</title>
+  <link rel="stylesheet" href="{% static 'style.css' %}" />
+</head>
+<body class="dashboard-body">
+  <header>
+    <nav>
+      <img
+        src="{% static 'Logo.png' %}"
+        alt="Aged Care Management System"
+        id="logo"
+        class="logo"
+      />
+      <h1>Staff Dashboard</h1>
+      <div>
+        {% if request.user.is_authenticated %}
+          <span class="welcome-text">Welcome, {{ request.user.first_name }}</span>
+        {% endif %}
+        <div class="avatar-container">
+          <img src="{% static 'staff.png' %}" alt="Staff Avatar" id="avatarIcon" class="avatar-icon" />
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="dashboard">
+    <section class="card">
+      <a href="{% url 'staff_resident_management' %}">
+        <h2>Resident Management</h2>
+        <p>View assigned residents and their profiles</p>
+      </a>
+    </section>
+    <section class="card">
+      <a href="/staff-appointment/">
+        <h2>Appointments Scheduling</h2>
+        <p>Manage appointment scheduling</p>
+      </a>
+    </section>
+    <section class="card">
+      <a href="{% url 'staff_inventory' %}">
+        <h2>Inventory & Supplies</h2>
+        <p>Track available supplies</p>
+      </a>
+    </section>
+    <section class="card">
+      <a href="{% url 'staff_service_tracking' %}">
+        <h2>Service Tracking</h2>
+        <p>Log daily care service</p>
+      </a>
+    </section>
+    <section class="card">
+      <a href="{% url 'staff_billing' %}">
+        <h2>Billing & Invoices</h2>
+        <p>Log working hours & handle billing</p>
+      </a>
+    </section>
+    <section class="card">
+      <a href="{% url 'carelog' %}">
+        <h2>Care Logs</h2>
+        <p>Review submitted logs or client forms</p>
+      </a>
+    </section>
+  </main>
+
+  <!-- Modal for Profile -->
+  <div class="modal" id="profileModal">
+    <div class="modal-content">
+      <span class="close-btn" id="closeModal">&times;</span>
+      <h2>Staff Profile</h2>
+      <p><strong>User name:</strong> {{ request.user.first_name }} {{ request.user.last_name }}</p>
+      <p><strong>Email:</strong> {{ request.user.email }}</p>
+      <p><strong>Phone:</strong> {{ request.user.phone_number }}</p>
+      <a href="{% url 'updatedetails' %}" class="logout-btn">Update details</a>
+      <a href="{% url 'logout' %}" class="logout-btn">Logout</a>
+    </div>
+  </div>
+
+  <script>
+    const avatarIcon = document.getElementById('avatarIcon');
+    const profileModal = document.getElementById('profileModal');
+    const closeModal = document.getElementById('closeModal');
+
+    avatarIcon.addEventListener('click', () => {
+      profileModal.style.display = 'flex';
+    });
+
+    closeModal.addEventListener('click', () => {
+      profileModal.style.display = 'none';
+    });
+  </script>
+</body>
+</html>

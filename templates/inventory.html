@@ -1,0 +1,54 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inventory & Supplies</title>
+  <link rel="stylesheet" href="{% static 'style.css' %}" />
+</head>
+<body class="dashboard-body">
+
+  <!-- Navigation bar -->
+  <header>
+    <nav>
+      <img
+        src="{% static 'Logo.png' %}"
+        alt="Aged Care Management System"
+        id="logo"
+        class="logo"
+      />
+      <ul class="nav-list">
+        <li><a href="/resident/">Resident</a></li>
+        <li><a href="/tracking/">Tracking</a></li>
+        <li><a href="/inventory/">Supplies</a></li>
+        <li><a href="/invoice/">Billing</a></li>
+        <li><a href="/management/">Staff</a></li>
+        <li><a href="/scheduling/">Scheduling</a></li>
+        <li><a href="/rooms/">Allocation</a></li>
+      </ul>
+      <a href="{% url 'admin_dashboard' %}" class="back-button">Back to Dashboard</a>
+    </nav>
+  </header>
+
+  <!-- Main content -->
+  <main class="Inventory-main">
+    <div class="room-header">
+      <h2>Inventory & Supplies</h2>
+
+      <div class="room-header-right">
+        <!-- Sort Form -->
+        <form method="get" style="margin: 0;">
+          <label><strong>Sort By Quantity</strong></label>
+          <select name="sort" onchange="this.form.submit()">
+            <option value="all">All</option>
+            <!-- Add dynamic options if needed -->
+          </select>
+        </form>
+
+        <a href="#" class="add_room_button">Add Supply Item</a>
+      </div>
+    </div>
+
+    <!-- Inventory Table -->
+    <div cl

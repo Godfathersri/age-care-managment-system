@@ -1,0 +1,73 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Update Details</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}" />
+</head>
+<body class="signup-body">
+    <header>
+    <nav>
+        <img
+            src="{% static 'Logo.png' %}"
+            alt="Aged Care Management System"
+            id="logo"
+            class="logo"
+        />
+        <h1>Request Appointment</h1>
+        <a href="{% url 'client' %}" class="btn">Back to Client dashboard</a>
+    </nav>
+    </header>
+    <h2 style="color: red; padding-left: 20px;">Appointment Policy: NO SHOWS or LATE CANCELLATIONS will incur a $50 fee PUBLIC HOLIDAYS SUBJECT TO DRS AVAILABILITY </h2>
+    <main class="req_appointment_body">
+        <section class="req_appointment_container">
+            <h2 style="color: black; padding-left: 20px;">Please select Practitioner and time</h2>
+            <table class="practitioner-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Type</th>
+                        <th>Gender</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Jack Wilkinson</td>
+                        <td>Residential Care</td>
+                        <td>Male</td>
+                        <td><button class="btn">Select</button></td>
+                    </tr>
+                    <tr>
+                        <td>Kelly Kim</td>
+                        <td>Nurse</td>
+                        <td>Female</td>
+                        <td><button class="btn">Select</button></td>
+                    </tr>
+                    <tr>
+                        <td>Susan Miller</td>
+                        <td>Home Care</td>
+                        <td>Male</td>
+                        <td><button class="btn">Select</button></td>
+                    </tr>
+                </tbody>
+            </table>
+            <form method="POST" action="{% url 'req_appointment' %}" class="req_appointment_form">
+                {% csrf_token %}
+                <label for="date">Date:</label>
+                <input type="date" id="date" name="date" required />
+
+                <label for="time">Time:</label>
+                <input type="time" id="time" name="time" required />
+
+                <label for="reason">Note:</label>
+                <textarea id="reason" name="reason" rows="4"></textarea>
+
+                <button type="submit" class="btn">Book Appointment</button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>        

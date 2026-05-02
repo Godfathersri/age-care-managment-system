@@ -1,0 +1,31 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aged Care Management System</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}" />
+  </head>
+  <body class="index-body">
+    <header>
+      <nav>
+        <img
+          src="{% static 'Logo.png' %}"
+          alt="Aged Care Management System"
+          id="logo"
+          class="logo"
+        />
+        <h1>Welcome to Aged Care Management System</h1>
+        <li><a href="/index">Home</a></li>
+        <li><a href="/login">Log In</a></li>
+        <li><a href="/signup">Sign Up</a></li>
+      </nav>
+    </header>
+    <main class="index-main">
+      <h2>Providing quality care for the elderly</h2>
+      <p>Manage staff, residents, and services efficiently.</p>
+      <a href="signup.html" class="btn">Get Started</a>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,54 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inventory & Supplies</title>
+  <link rel="stylesheet" href="{% static 'style.css' %}"/>
+</head>
+<body class="dashboard-body">
+  
+  <section class="dashboard-header">
+    <div class="logo-box">
+      <p>Aged Care<br>Management System</p>
+    </div>
+    <h1 class="dashboard-title">INVENTORY & SUPPLIES</h1>
+    <div class="staff-dashboard">
+      <a href="{% url 'staff_dashboard' %}">Staff Dashboard</a>
+    </div>
+  </section>
+
+  <div class="search-bar">
+    <input type="text" placeholder="Search Order ID, Name" />
+  </div>
+
+  <div class="inventory-container">
+    <table class="inventory-table">
+      <thead>
+        <tr>
+          <th>Item Name</th>
+          <th>Category</th>
+          <th>Quantity</th>
+          <th>Restock Level</th>
+          <th>Supplier</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in items %}
+        <tr>
+          <td>{{ item.item_name }}</td>
+          <td>{{ item.category }}</td>
+          <td>{{ item.quantity }}</td>
+          <td>{{ item.restock_level }}</td>
+          <td>{{ item.supplier }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6">No inventory items found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+</body>
+</html>

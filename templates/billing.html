@@ -1,0 +1,52 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Billing and Invoices</title>
+  <link rel="stylesheet" href="{% static 'style.css' %}" />
+</head>
+<body class="page-billing">
+<section class="card" id="billing">
+  <div class="header">
+    <h1>Billing and invoices</h1>
+  </div>
+  <a href="{% url 'client' %}" class="btn">Back to Client dashboard</a>
+</section>
+<br>
+
+<div class="table-container">
+  <h2>Receipt History</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Title</th>
+        <th>Date</th>
+        <th>Download</th>
+      </tr>
+    </thead>
+    <tbody>
+        {% if billing %}
+        {% for b in billing %}
+          <tr>
+            <td>{{ b.service_discription }}</td>
+            <td>{{ b.date_issued }}</td>
+            <td>
+                <a href="{% url 'view_billing' b.id %}">
+                  <img src="{% static 'download-icon.png' %}" alt="Download"width="24" height="24">
+                </a>
+              </td>
+              
+          </tr>
+        {% endfor %}
+      {% else %}
+        <tr>
+          <td colspan="3">No receipts available.</td>
+        </tr>
+      {% endif %}
+    </tbody>
+  </table>
+</div>
+</body>
+</html>

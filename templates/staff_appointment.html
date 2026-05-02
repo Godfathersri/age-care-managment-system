@@ -1,0 +1,97 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Appointment Scheduling</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}" />
+</head>
+<body class="dashboard-body">
+
+    <!-- Header -->
+    <section class="dashboard-header">
+        <div class="logo-box">
+            <p>Aged Care<br>Management System</p>
+        </div>
+        <h1 class="dashboard-title">APPOINTMENT SCHEDULING</h1>
+        <div class="staff-dashboard">
+            <a href="{% url 'staff_dashboard' %}">Staff Dashboard</a>
+        </div>
+    </section>
+
+    <!-- Welcome -->
+    <div class="welcome-box">
+        <h2>John Wee</h2>
+        <p>Welcome to Age Appointment Dashboard</p>
+    </div>
+
+    
+    <section class="care-card">
+      <h3>Patient Management</h3>
+     <div class="search-bar">
+        <input type="text" placeholder="Search Patient name, id" />
+    </div>
+      <table class="inventory-table">
+          <thead>
+              <tr>
+                  <th></th>
+                  <th>ID</th>
+                  <th>Name</th>
+                  <th>Admit</th>
+                  <th>Status</th>
+                  <th>Type</th>
+                  <th>Details</th>
+              </tr>
+          </thead>
+          <tbody>
+              {% for i in "123" %}
+              <tr><td colspan="7">&nbsp;</td></tr>
+              {% endfor %}
+          </tbody>
+      </table>
+  </section>
+
+    <!-- Patient Appointment -->
+    <section class="care-card">
+        <h3>Patient Appointment</h3>
+
+        <div class="search-bar">
+          <input type="text" placeholder="Search Patient name, id">
+      </div>
+      
+        <table class="inventory-table">
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Name</th>
+                    <th>Date & Time</th>
+                    <th>Age</th>
+                    <th>Gender</th>
+                    <th>Appoint for</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in "12" %}
+                <tr><td colspan="6">&nbsp;</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+
+    <!-- Staff List -->
+    <section class="staff-list">
+        <div class="search-bar">
+            <input type="text" placeholder="Search Job Role, Name">
+        </div>
+        <ul>
+            <li>Albert Flori <small>Nurse</small> <span class="status online"></span></li>
+            <li>Samson Lida <small>Pharmacist</small> <span class="status offline"></span></li>
+            <li>Thomas Lim <small>Psychology</small> <span class="status offline"></span></li>
+            <li>Richard Betty <small>Guard</small> <span class="status online"></span></li>
+            <li>Sarah Shang <small>Heart Specialist</small> <span class="status online"></span></li>
+        </ul>
+    </section>
+
+</body>
+</html>

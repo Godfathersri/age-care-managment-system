@@ -1,0 +1,61 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Update Details</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}" />
+</head>
+<body class="signup-body">
+    <header>
+    <nav>
+        <img
+            src="{% static 'Logo.png' %}"
+            alt="Aged Care Management System"
+            id="logo"
+            class="logo"
+        />
+        <h1>Update Client Details</h1>
+        <a href="{% url 'client' %}" class="btn">Back to Client dashboard</a>
+    </nav>
+    </header>
+    <main class="updatedetails_body">
+    <section class="updatedetails_container">
+    <form class="updateForm">
+        <label for="fullName">Full Name:</label>
+        <input type="text" id="fullName" name="fullName" />
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" />
+
+        <label for="phoneNumber">Phone Number:</label>
+        <input type="tel" id="phoneNumber" name="phoneNumber" />
+
+        <label for="address">Address:</label>
+        <input type="text" id="address" name="address" />
+
+        <label for="patientId">Patient ID:</label>
+        <input type="text" id="patientId" name="patientId" />
+
+        <button type="button" onclick="saveChanges()">Save Changes</button>
+    </form>
+    </section>
+    </main>
+
+    <script>
+        function saveChanges() {
+            // Get the updated values from the form
+            var fullName = document.getElementById("fullName").value;
+            var email = document.getElementById("email").value;
+            var phoneNumber = document.getElementById("phoneNumber").value;
+            var address = document.getElementById("address").value;
+            var patientId = document.getElementById("patientId").value;
+
+            // TODO: Send the updated values to the server and save the changes
+
+            // Optional: Show a success message or redirect to a different page
+        }
+    </script>
+</body>
+</html>

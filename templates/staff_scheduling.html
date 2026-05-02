@@ -1,0 +1,86 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Staff Scheduling</title>
+  <link rel="stylesheet" href="{% static 'style.css' %}"/>
+</head>
+<body class="dashboard-body">
+  <header>
+    <nav>
+        <img
+      src="{% static 'Logo.png' %}"
+      alt="Aged Care Management System"
+      id="logo"
+      class="logo"
+        />
+      <ul class="nav-list">
+        <li><a href="/resident/">Resident</a></li>
+        <li><a href="/tracking/">Tracking</a></li>
+        <li><a href="/inventory/">Supplies</a></li>
+        <li><a href="/invoice/">Billing</a></li>
+        <li><a href="/management/">Staff</a></li>
+        <li><a href="/scheduling/">Scheduling</a></li>
+        <li><a href="/rooms/">Allocation</a></li>
+      </ul>
+      <a href="{% url 'admin_dashboard' %}" class="back-button">Back to Dashboard</a>
+    </nav>
+  </header>
+
+  <main class="schedule-main">
+    <div class="room-header">
+      <h2>Staff Scheduling</h2>
+    
+      <div class="room-header-right">
+        <form method="get" style="margin: 0;">
+          <label for="staff-filter"><strong>Filter by Staff:</strong></label>
+          <select id="staff-filter" name="staff" class="filter-select" onchange="this.form.submit()">
+            <option value="all" {% if selected_staff_id == "all" %}selected{% endif %}>All</option>
+            {% for staff in staff_list %}
+              <option value="{{ staff.id }}" {% if selected_staff_id == staff.id|stringformat:"s" %}selected{% endif %}>
+                {{ staff.user.get_full_name }}
+              </option>
+            {% endfor %}
+          </select>
+        </form>
+    
+        <a href="{% url 'add_shift' %}" class="add_room_button">Assign New Shift</a>
+      </div>
+    </div>
+
+    <div class="room-table">
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Shift Type</th>
+            <th>Staff Name</th>
+            <th>Start Time</th>
+            <th>End Time</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for shift in schedules %}
+          <tr>
+            <td>{{ shift.date }}</td>
+            <td>{{ shift.shift_type }}</td>
+            <td>{{ shift.staff.user.get_full_name }}</td>
+            <td>{{ shift.start_time }}</td>
+            <td>{{ shift.end_time }}</td>
+            <td>
+              <a href="{% url 'edit_shift' shift.id %}"><button>Edit</button></a>
+              <a href="{% url 'delete_shift' shift.id %}"><button>Delete</button></a>
+            </td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="6">No schedules found.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </main>
+</body>
+</html>

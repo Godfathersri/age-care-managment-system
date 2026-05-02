@@ -1,0 +1,28 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Edit Service</title>
+  <link rel="stylesheet" href="{% static 'style.css' %}" />
+</head>
+<body class="dashboard-body">
+    <header>
+        <h1>Edit Bills</h1>
+        <a href="/invoice/">← Back to Billing</a>
+      </header>
+
+  <main class="updatedetails_body">
+    <div class="updatedetails_container">
+      <h2>Edit Bill</h2>
+
+      <form method="post" class="updateForm">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit">Save Changes</button>
+      </form>
+    </div>
+  </main>
+</body>
+</html>

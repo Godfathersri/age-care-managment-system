@@ -1,0 +1,66 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Update Details</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}" />
+</head>
+<body class="signup-body">
+    <header>
+    <nav>
+        <img
+            src="{% static 'Logo.png' %}"
+            alt="Aged Care Management System"
+            id="logo"
+            class="logo"
+        />
+        <h1>Care Providers</h1>
+        <a href="{% url 'client' %}" class="btn">Back to Client dashboard</a>
+    </nav>
+    </header>
+    <main class="careprovider_body">
+        <section class="careprovider_container">
+
+            <!-- Search Bar -->
+            <form method="GET" action="{% url 'careprovider' %}" class="search-form">
+                <input 
+                    type="text" 
+                    name="search" 
+                    placeholder="Search care providers..." 
+                    value="{{ request.GET.search|default:'' }}" 
+                    class="search-input"
+                >
+                <button type="submit" class="btn">Search</button>
+            </form>
+
+            <!-- Care Providers Table -->
+            <table class="careprovider_table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Type</th>
+                        <th>Contact Details</th>
+                    </tr>
+                </thead>
+                <tbody> 
+                    {% for agedcareprovider in agedcareproviders %}
+                    <tr>
+                        <td>{{ agedcareprovider.id }}</td>
+                        <td>{{ agedcareprovider.name }}</td>
+                        <td>{{ agedcareprovider.type }}</td>
+                        <td>{{ agedcareprovider.email }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4">No care providers found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+    </main>
+</body>
+</html>

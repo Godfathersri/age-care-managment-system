@@ -1,0 +1,56 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prescriptions</title>
+  <link rel="stylesheet" href="{% static 'style.css' %}" />
+  
+</head>
+
+  <body class="page-prescription">
+
+<section class="card" id="prescriptions">
+  
+  <div class="header">
+    <h1>PRESCRIPTIONS</h1>
+  </div>
+  <a href="{% url 'client' %}" class="btn">Back to Client dashboard</a>
+</section>
+</br>
+
+
+  <div class="table-container">
+    <h2>Tracked Prescriptions</h2>
+    
+    <table>
+      <thead>
+        <tr>
+          <th>Prescription ID</th>
+          <th>Name</th>
+          <th>Download</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if prescriptions %}
+          {% for p in prescriptions %}
+            <tr>
+              <td>{{ p.id }}</td>
+              <td>{{ p.medicine_name }}</td>
+              <td>
+                <a href="{% url 'view_prescription' p.id %}"><img src="{% static 'download-icon.png' %}" alt="Download"></a>
+              </td>
+            </tr>
+          {% endfor %}
+        {% else %}
+          <tr>
+            <td colspan="3">No prescriptions available.</td>
+          </tr>
+        {% endif %}
+      </tbody>
+      
+    </table>
+  </div>
+</body>
+</html>

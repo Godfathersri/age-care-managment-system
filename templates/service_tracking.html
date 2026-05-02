@@ -1,0 +1,90 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Servive Tracking</title>
+  <link rel="stylesheet" href="{% static 'style.css' %}" />
+</head>
+<body class="dashboard-body">
+  <header>
+    <nav>
+        <img
+      src="{% static 'Logo.png' %}"
+      alt="Aged Care Management System"
+      id="logo"
+      class="logo"
+        />
+      <ul class="nav-list">
+        <li><a href="/resident/">Resident</a></li>
+        <li><a href="/tracking/">Tracking</a></li>
+        <li><a href="/inventory/">Supplies</a></li>
+        <li><a href="/invoice/">Billing</a></li>
+        <li><a href="/management/">Staff</a></li>
+        <li><a href="/scheduling/">Scheduling</a></li>
+        <li><a href="/rooms/">Allocation</a></li>
+      </ul>
+      <a href="{% url 'admin_dashboard' %}" class="back-button">Back to Dashboard</a>
+    </nav>
+  </header>
+
+  <main class="schedule-main">
+    <div class="room-header">
+      <h2>Service Tracking</h2>
+    
+      <div class="room-header-right">
+        <form method="get" style="margin: 0;">
+            <label for="date-filter"><strong>Filter by Date:</strong></label>
+            <input type="date" id="date-filter" name="date" class="filter-select"
+                   value="{{ selected_date|default:'' }}" onchange="this.form.submit()" />
+          </form>          
+        <form method="get" style="margin: 0;">
+            <label for="status-filter"><strong>Filter by Status:</strong></label>
+            <select id="status-filter" name="status" class="filter-select" onchange="this.form.submit()">
+              <option value="" {% if not request.GET.status %}selected{% endif %}>All</option>
+              <option value="Pending" {% if request.GET.status == "Pending" %}selected{% endif %}>Pending</option>
+              <option value="Completed" {% if request.GET.status == "Completed" %}selected{% endif %}>Completed</option>
+              <option value="Cancelled" {% if request.GET.status == "Cancelled" %}selected{% endif %}>Cancelled</option>
+            </select>
+        </form>
+        
+        <a href="{% url 'add_service' %}" class="add_room_button">Log New Service</a>
+      </div>
+    </div>
+
+    <div class="room-table">
+      <table>
+        <thead>
+          <tr>
+            <th>Service Type</th>
+            <th>Client Name</th>
+            <th>Assigned Staff</th>
+            <th>Status</th>
+            <th>Date</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+            {% for s in services %}
+            <tr>
+                <td>{{ s.service_type }}</td>
+                <td>{{ s.client.user.get_full_name }}</td>
+                <td>{{ s.staff.user.get_full_name }}</td>
+                <td>{{ s.status }}</td>
+                <td>{{ s.date }}</td>
+                <td>
+                    <a href="{% url 'edit_service' s.id %}"><button>Edit</button></a>
+                    <a href="{% url 'delete_service' s.id %}"><button>Delete</button></a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="6">No services found.</td></tr>
+            {% endfor %}
+            
+        </tbody>
+      </table>
+    </div>
+  </main>
+</body>
+</html>

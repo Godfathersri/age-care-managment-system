@@ -1,0 +1,23 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Assign New Shift</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}" />
+</head>
+<body class="dashboard-body">
+    <header>
+        <h1>Assign New Shift</h1>
+        <a href="/scheduling/">← Back to Staff Scheduling</a>
+    </header>
+    <main class="updatedetails_body">
+        <div class="updatedetails_container">
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit" class="btn">Save Shift</button>
+            </form>
+        </div>
+    </main>
+</body>
+</html>

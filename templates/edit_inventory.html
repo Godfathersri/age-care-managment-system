@@ -1,0 +1,25 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Edit Supply Item</title>
+  <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body class="dashboard-body">
+  <header>
+    <h1>Edit Supply Item</h1>
+    <a href="/inventory/">← Back to Inventory&Supplies</a>
+  </header>
+
+  <main class="updatedetails_body">
+    <div class="updatedetails_container">
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn"> Update Item</button>
+        </form>
+    </div>
+</main>
+</body>
+</html>

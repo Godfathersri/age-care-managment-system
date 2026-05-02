@@ -1,0 +1,78 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Billing&Invoice</title>
+  <link rel="stylesheet" href="{% static 'style.css' %}" />
+</head>
+<body class="dashboard-body">
+  <header>
+    <nav>
+        <img
+      src="{% static 'Logo.png' %}"
+      alt="Aged Care Management System"
+      id="logo"
+      class="logo"
+        />
+      <ul class="nav-list">
+        <li><a href="/resident/">Resident</a></li>
+        <li><a href="/tracking/">Tracking</a></li>
+        <li><a href="/inventory/">Supplies</a></li>
+        <li><a href="/invoice/">Billing</a></li>
+        <li><a href="/management/">Staff</a></li>
+        <li><a href="/scheduling/">Scheduling</a></li>
+        <li><a href="/rooms/">Allocation</a></li>
+      </ul>
+      <a href="{% url 'admin_dashboard' %}" class="back-button">Back to Dashboard</a>
+    </nav>
+  </header>
+
+  <main class="staff-main">
+    <div class="room-header">
+      <h2>Billing&Invoice</h2>
+      <div class="room-header-right">
+        <a href="#" class="add_room_button">Export</a>
+        <a href="#" class="add_room_button">Create Invoice</a>
+      </div>
+    </div>
+    <div class="resident-table">
+      <table>
+        <thead>
+          <tr>
+            <th>Invoice ID</th>
+            <th>Client Name</th>
+            <th>Date Issued</th>
+            <th>Service Description</th>
+            <th>Amount</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {%for b in bills %}
+            <tr>
+              <td>{{ b.id }}</td>
+              <td>{{ b.client.user.get_full_name }}</td>
+              <td>{{ b.date_issued }}</td>
+              <td>{{ b.service_discription }}</td>
+              <td>{{ b.amount }}</td>
+              <td>{{ b.status }}</td>
+              <td>
+                <a href="{% url 'edit_billing' b.id %}"><button>Edit</button></a>
+                <a href="{% url  'delete_billing' b.id%}"><button>Delete</button></a>
+                <a href="#"><button>View</button></a>
+              </td>
+            </tr>
+          {% empty %}
+            <tr>
+              <td colspan="7">No billing records found.</td>
+            </tr>
+          {% endfor %}
+          </tbody>
+      </table>
+    </div>
+  </main>
+</body>
+</html>

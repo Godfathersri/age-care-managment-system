@@ -1,0 +1,92 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Service Tracking</title>
+  <link rel="stylesheet" href="{% static 'style.css' %}"/>
+  <script defer src="{% static 'calendar.js' %}"></script>
+  <script defer src="{% static 'fullcalendar.js' %}"></script>
+</head>
+<body class="staff-body">
+  <header class="staff-header">
+    <nav>
+      <img src="{% static 'Logo.png' %}" alt="Aged Care Management System" id="logo" class="logo"/>
+      <h1>SERVICE TRACKING</h1>
+      <div>
+        <span class="welcome-text">
+        <a href="{% url 'staff_dashboard' %}">Staff Dashboard</a>
+        </span>
+      </div>
+    </nav>
+  </header>
+
+  <main class="dashboard-main">
+    <section class="summary-section">
+
+      <!-- ✅ Wrap both columns in a flex container -->
+      <div class="calendar-wrapper">
+        
+        <div class="calendar-container">
+          <div class="calendar-header">
+            <div class="calendar-title-event">Upcoming Event</div>
+            <div class="calendar-title-month">May 2025</div>
+          </div>
+
+          <section class="calendarDays"> 
+            <div class="calendar-days" id="calendar-days"></div>
+            <script src="calender.js"></script> 
+          </section>
+
+          <div class="event-timeline">
+            <div class="time-column">
+              <div class="time-label">10:00 AM</div>
+              <div class="time-label">11:00 AM</div>
+              <div class="time-label">12:00 PM</div>
+              <div class="time-label">1:00 PM</div>
+            </div>
+
+            <div class="event-column">
+              <div class="staff-name"><strong>John Wee</strong></div>
+
+              <div class="event-slot">
+                <div class="event-box">
+                  Heart Surgery <span class="event-info">Peter L  #13244</span>
+                </div>
+              </div>
+
+              <div class="event-slot">
+                <div class="event-box">Lunch Break</div>
+              </div>
+
+              <div class="event-slot">
+                <div class="event-box">
+                  Consultation <span class="event-info">Celia S   #10584</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- ✅ This stays outside of .calendar-container -->
+        <div class="calendar-widget">
+          <h2>Calendar</h2>
+          <div class="calendar-month">
+            <div class="calendar-weekdays">
+              <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div>
+              <div>Thu</div><div>Fri</div><div>Sat</div>
+            </div>
+            <div class="calendar-dates" id="calendar-dates-grid">
+              <!-- Populated by fullcalendar.js -->
+            </div>
+          </div>
+        </div>
+
+      </div> <!-- END calendar-wrapper -->
+
+    </section>
+  </main>
+</body>
+</html>

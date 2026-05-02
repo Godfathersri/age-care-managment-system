@@ -1,0 +1,81 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inventory&Supplies</title>
+  <link rel="stylesheet" href="{% static 'style.css' %}" />
+</head>
+<body class="dashboard-body">
+  <header>
+    <nav>
+        <img
+      src="{% static 'Logo.png' %}"
+      alt="Aged Care Management System"
+      id="logo"
+      class="logo"
+        />
+      <ul class="nav-list">
+        <li><a href="/resident/">Resident</a></li>
+        <li><a href="/tracking/">Tracking</a></li>
+        <li><a href="/inventory/">Supplies</a></li>
+        <li><a href="/invoice/">Billing</a></li>
+        <li><a href="/management/">Staff</a></li>
+        <li><a href="/scheduling/">Scheduling</a></li>
+        <li><a href="/rooms/">Allocation</a></li>
+      </ul>
+      <a href="{% url 'admin_dashboard' %}" class="back-button">Back to Dashboard</a>
+    </nav>
+  </header>
+
+  <main class="Inventory-main">
+    <div class="room-header">
+      <h2>Inventory&Supplies</h2>
+    
+      <div class="room-header-right">
+        <form method="get">
+          <label>Sort by Quantity:</label>
+          <select name="sort" onchange="this.form.submit()">
+            <option value="asc" {% if sort_order == "asc" %}selected{% endif %}>Ascending</option>
+            <option value="desc" {% if sort_order == "desc" %}selected{% endif %}>Descending</option>
+          </select>
+        </form>        
+        <a href="{% url 'add_inventory_item' %}" class="add_room_button">Add Supply Item</a>
+      </div>
+    </div>
+
+    <div class="room-table">
+      <table>
+        <thead>
+          <tr>
+            <th>Item Name</th>
+            <th>Category</th>
+            <th>Quantity</th>
+            <th>Restock Level</th>
+            <th>Supplier</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in items %}
+          <tr>
+            <td>{{ item.item_name }}</td>
+            <td>{{ item.category }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>{{ item.restock_level }}</td>
+            <td>{{ item.supplier }}</td>
+            <td>
+              <a href="{% url 'edit_inventory_item' item.id %}"><button>Edit</button></a>
+              <a href="{% url 'delete_inventory_item' item.id %}"><button>Delete</button></a>
+            </td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="6">No inventory items found.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </main>
+</body>
+</html>

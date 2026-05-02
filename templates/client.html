@@ -1,0 +1,104 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Client Dashboard - Aged Care</title>
+  <link rel="stylesheet" href="{% static 'style.css' %}" />
+</head>
+<body class="dashboard-body">
+  <header>
+    <nav>
+        <img
+        src="{% static 'Logo.png' %}"
+        alt="Aged Care Management System"
+        id="logo"
+        class="logo"
+      />
+        <h1>Client Dashboard</h1>
+        <div>
+          {% if request.user.is_authenticated %}
+            <span class="welcome-text">Welcome, {{ request.user.first_name }}</span>
+          {% endif %}
+        <div class="avatar-container">
+          <img src="{% static 'client.png' %}" alt="Client Avatar" id="avatarIcon" class="avatar-icon" />
+        </div>
+    </nav>
+  </header>
+
+  <main class="dashboard">
+    <section class="card">
+      <a href="/prescription/"> 
+      <h2>Track Prescription</h2>
+      
+      <p>View and manage your prescriptions.</p> </a>
+    </section>
+ 
+    <section class="card">
+      <a href="/careprovider/">
+      <h2>Care Providers</h2>
+      
+      
+      <p>View your care providers.</p>
+      </a>
+    </section>
+    <section class="card">
+      <a href="/upc_appointment/">
+      <h2>Upcoming Appointments</h2>
+      
+      
+      <p>Check your upcoming appointments.</p> </a>
+    </section>
+    <section class="card">
+      <a href="/req_appointment/">
+       <h2>Request Appointment</h2>
+      
+     
+      <p>Request a new appointment.</p></a>
+    </section>
+    <section class="card">
+       <a href="/billing/"> 
+      <h2>Billing</h2>
+     
+      <p>Review your invoice and payment history.</p></a>
+    </section>
+    <section class="card">
+       <a href="/emergency_contacts/"> 
+      <h2>Emergency Contacts</h2>
+     
+      <p>Manage your emergency contacts.</p> </a>
+    </section>
+  </main>
+
+
+  <!-- Modal for Profile -->
+  <div class="modal" id="profileModal">
+    <div class="modal-content">
+      <span class="close-btn" id="closeModal">&times;</span>
+      <h2>Client Profile</h2>
+      <p><strong> User name:</strong> {{ request.user.first_name}} {{ request.user.last_name}}</p>
+      <p><strong>Email: </strong> {{ request.user.email }}</p>
+      <p><strong>Phone:</strong> {{ request.user.phone_number}}</p>
+      <a href="{% url 'updatedetails' %}" class="logout-btn">Update details</a>
+      <a href="{% url 'logout' %}" class="logout-btn">Logout</a>
+    </div>
+  </div>
+
+<script>
+     const avatarIcon = document.getElementById('avatarIcon');
+const profileModal = document.getElementById('profileModal');
+const closeModal = document.getElementById('closeModal');
+
+// Open modal when avatar icon is clicked
+avatarIcon.addEventListener('click', () => {
+  profileModal.style.display = 'flex';
+});
+
+// Close modal when close button is clicked
+closeModal.addEventListener('click', () => {
+  profileModal.style.display = 'none';
+});
+</script>
+</body>
+</html>
