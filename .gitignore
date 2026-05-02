@@ -31,6 +31,5 @@ staticfiles/
 # Media uploads (if any)
 media/
 
-# Migrations (OPTIONAL - only if you want clean repo)
-# software_project_app/migrations/*
-# !software_project_app/migrations/__init__.py
+Video/
+*.mp4
